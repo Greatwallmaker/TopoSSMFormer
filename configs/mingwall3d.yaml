@@ -1,0 +1,36 @@
+# TopoSSMFormer configuration for MingWall3D (Laiyuan Ming Great Wall, 7 classes)
+dataset:
+  name: mingwall3d
+  cache_dir: data/MingWall3D_v1.0/cache_rich
+  num_classes: 7
+  ignore_index: -1
+  crop_faces: 49152
+  crops_per_tile: 4
+
+model:
+  voxel_size: 0.25
+  geom_dim: 12
+  edge_dim: 7
+  face_dim: 64
+  cs: [48, 96, 160, 224, 288]
+  patch_size: 256
+  state_dim: 16
+  chunk_size: 64
+  drop_path: 0.15
+
+train:
+  epochs: 150
+  batch_size: 1
+  grad_accum: 2
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  warmup_epochs: 5
+  eval_every: 10
+  num_workers: 4
+  seed: 42
+  amp_bf16: true
+
+eval:
+  overlap_ratio: 0.25
+  tta_rots: 1
+  foreground_start: 1

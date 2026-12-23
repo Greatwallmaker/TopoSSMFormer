@@ -1,0 +1,36 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Data, checkpoints, and run artifacts
+data/
+weights/
+checkpoints/
+outputs/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.ply
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+
+# Keep bundled sample data and documentation assets
+!sample_data/*.npz
+!assets/*.png
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

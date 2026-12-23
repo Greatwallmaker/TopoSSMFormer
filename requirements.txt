@@ -1,0 +1,14 @@
+# Core deep learning & sparse 3D convolution
+torch>=2.1.0
+# Install the spconv wheel matching your CUDA toolkit separately before requirements.txt,
+# e.g. `pip install spconv-cu118` or `pip install spconv-cu121`:
+# spconv-cu121>=2.3.6
+
+# Scientific computing & mesh / UV I/O
+numpy>=1.24.0
+plyfile>=1.0.3
+Pillow>=10.0.0
+PyYAML>=6.0.1
+
+# Optional acceleration (pure-PyTorch fallbacks are built into topossmformer/models/common.py)
+# torch-scatter
