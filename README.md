@@ -18,7 +18,7 @@ Official PyTorch implementation of **TopoSSMFormer** (31.95M parameters) and the
 
 > **TopoSSMFormer: Face-voxel semantic segmentation of photogrammetric 3D textured meshes for heritage and urban mapping**
 > Tiancheng Liu, Wenlei Fan, Jiacheng Li, Qingwu Hu\*, Xujie Zhang\*
-> *School of Remote Sensing and Information Engineering, Hubei Luojia Laboratory, & State Key Laboratory of Information Engineering in Surveying, Mapping and Remote Sensing, Wuhan University*
+> *School of Remote Sensing and Information Engineering, Hubei Luojia Laboratory, School of Artificial Intelligence, & State Key Laboratory of Information Engineering in Surveying, Mapping and Remote Sensing, Wuhan University*
 
 ---
 
@@ -41,7 +41,7 @@ Direct triangle-level semantic segmentation of photogrammetric 3D textured meshe
 
 1. **$D_3$-Equivariant Barycentric Triangular Texture Convolution (`D3-BTTC`)**: Extracts vertex-permutation-invariant subtriangle UV texture features on the 15-point order-4 barycentric lattice ($T_4$) with 4-orbit $D_3$-invariant pooling.
 2. **Bi-Resolution Dual-Topology Stream (`Bi-Res`) + $\mathrm{SO}(2)$ Inclination-Grouped Voxel Bridging (`InclinationCreaseStem`)**: Preserves narrow subvoxel structures (`ascent_stairs`, `parapet`, curbs, vehicles) at full face resolution while separating horizontal ($|n_z| > 1/\sqrt{2}$) and vertical ($|n_z| \le 1/\sqrt{2}$) faces inside coarse base voxels.
-3. **Geometry-Gated Bidirectional State Space Duality (`Bi-SSD`) + Coarsest-Scale Global Geometric Self-Attention (`GlobalSceneGeoAttn`)**: Alternates four 3D space-filling orderings with a 6D geometric decay gate across $4v/8v/16v$ to suppress state leakage across spatial voids and orientation folds, paired with all-pairs $\mathrm{SO}(2)$-invariant geometric self-attention at $16v$.
+3. **Geometry-Gated Bidirectional State Space Duality (`Bi-SSD`) + Coarsest-Scale Global Geometric Self-Attention (`GlobalSceneGeoAttn`)**: Alternates four 3D space-filling orderings with 5D geometric transition cues (plus batch-boundary reset) across $4v/8v/16v$ to suppress state leakage across spatial voids and orientation folds, paired with all-pairs $\mathrm{SO}(2)$-invariant geometric self-attention at $16v$.
 4. **Zero-Flux Neumann Boundary-Gated Shared-Edge Refinement (`BGSR`)**: Performs two-step feature diffusion and bounded logit smoothing with the insulating Neumann denominator $(1 + S_i)$ across shared mesh edges, sharpening semantic boundaries without over-smoothing thin components.
 
 <div align="center">
