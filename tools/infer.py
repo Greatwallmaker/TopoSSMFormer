@@ -2,7 +2,7 @@
 """Standalone inference on a single prepackaged .npz tile or raw textured .ply mesh.
 
 Outputs face-level predicted class IDs (.npy), optional semantic-colored .ply mesh,
-and a per-component surface-area quantity takeoff summary (.json).
+and a per-class 3D surface-area inventory summary (.json).
 """
 
 from __future__ import annotations
@@ -143,18 +143,18 @@ def main() -> None:
     npy_path = out_dir / f"{in_path.stem}_pred.npy"
     np.save(npy_path, preds.astype(np.int8))
 
-    # Direct face-level HBIM surface-area bill of quantities
-    boq = {}
+    # Direct face-level 3D surface-area inventory summary
+    area_summary = {}
     for c, cname in enumerate(meta["class_names"]):
         m = preds == c
-        boq[cname] = {
+        area_summary[cname] = {
             "faces": int(m.sum()),
             "surface_area_m2": round(float(tile["areas"][m].sum()), 2),
         }
-    json_path = out_dir / f"{in_path.stem}_boq.json"
-    json_path.write_text(json.dumps(boq, indent=2), encoding="utf-8")
+    json_path = out_dir / f"{in_path.stem}_surface_area.json"
+    json_path.write_text(json.dumps(area_summary, indent=2), encoding="utf-8")
     print(f"[INFER] Saved face predictions -> {npy_path}")
-    print(f"[INFER] Saved HBIM surface-area summary -> {json_path}")
+    print(f"[INFER] Saved 3D surface-area inventory -> {json_path}")
 
     if src_ply is not None and src_ply.is_file():
         ply_out = out_dir / f"{in_path.stem}_semantic.ply"

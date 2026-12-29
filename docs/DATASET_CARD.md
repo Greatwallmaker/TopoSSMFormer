@@ -1,9 +1,9 @@
 # MingWall3D Dataset Card (v1.0)
 
-**MingWall3D** is a multi-class, component-level photogrammetric 3D textured mesh benchmark dedicated to large-scale linear masonry cultural heritage and direct face-level Scan-to-HBIM surface-area quantification (bill of quantities, $\text{m}^2$).
+**MingWall3D** is a multi-class, component-level oblique UAV photogrammetric 3D textured mesh benchmark dedicated to large-scale linear masonry cultural heritage mapping and direct triangle-level 3D surface-area quantification ($\text{m}^2$).
 
 - **Official Code Repository:** <https://github.com/Greatwallmaker/TopoSSMFormer>
-- **Dataset Hosting (Hugging Face Gated Access, Manual Approval):** <https://huggingface.co/datasets/TanWeiJie123/MingWall3D>
+- **Dataset Hosting (Hugging Face Hub):** <https://huggingface.co/datasets/TanWeiJie123/MingWall3D>
 - **Permanent Dataset DOI:** <https://doi.org/10.57967/hf/12486>
 
 ---
@@ -97,7 +97,6 @@ Each `cache_rich/<split>/<tile>.npz` stores aligned arrays for all $F$ faces and
 ## 5. License & Access Governance
 
 - **License**: `CC BY-NC-SA 4.0` governed by the bilingual [DATA_USE_AGREEMENT.md](DATA_USE_AGREEMENT.md) (strictly non-commercial academic research and cultural heritage conservation; no commercial use or unauthorized redistribution).
-- **Dataset & Pretrained Weights (Hugging Face Gated Access, Manual Approval):** <https://huggingface.co/datasets/TanWeiJie123/MingWall3D>
-- **Access Approval Policy / 审批说明:** Access requests will be reviewed and approved **only after formal publication of the associated paper**; requests submitted prior to publication will not be approved.（本数据集将在对应论文正式发表后开放审批获取，论文发表前不予审批通过。）
+- **Dataset & Pretrained Weights (Hugging Face Hub):** <https://huggingface.co/datasets/TanWeiJie123/MingWall3D>
 - **Permanent Dataset DOI:** <https://doi.org/10.57967/hf/12486>
 - **Official Code Repository:** <https://github.com/Greatwallmaker/TopoSSMFormer>

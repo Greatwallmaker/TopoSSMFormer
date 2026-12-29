@@ -9,7 +9,7 @@ Architecture Overview:
   3. 5-Scale Batch-Invariant Sparse Pyramid (v -> 2v -> 4v -> 8v -> 16v): LayerNorm
      VolumetricLNResBlocks paired with multi-order geometry-gated Bi-SSD at 4v/8v/16v and
      crop-wide SO(2)-invariant GlobalSceneGeoAttn at the 16v bottleneck.
-  4. Output Head: Auxiliary volumetric supervision head + Zero-Flux Perona-Malik BGSR-v2
+  4. Output Head: Auxiliary volumetric supervision head + Zero-Flux Perona-Malik BGSR
      shared-edge boundary refinement head.
 """
 
@@ -21,7 +21,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from .bgsr import ZeroFluxBGSRv2Head
+from .bgsr import ZeroFluxBGSRHead
 from .bires import FullResDualWindowBlock
 from .bissd_geoattn import GlobalSceneGeoAttn, VolumetricGeoSSMBlock
 from .bttc import BTTCEncoder
@@ -188,7 +188,7 @@ class TopoSSMFormer(nn.Module):
         self.norm_u1 = nn.LayerNorm(c0)
         self.dec0 = VolumetricLNResBlock(c0 * 2, c0, "subm0", 0.03 * dp_scale)
 
-        # 5. Post-Unpooling Full-Resolution Bi-Res Stream + Auxiliary & Zero-Flux BGSR-v2 Heads
+        # 5. Post-Unpooling Full-Resolution Bi-Res Stream + Auxiliary & Zero-Flux BGSR Heads
         self.face_dec = nn.ModuleList(
             [
                 FullResDualWindowBlock(
@@ -211,7 +211,7 @@ class TopoSSMFormer(nn.Module):
         )
 
         self.aux_head = nn.Linear(c0, num_classes)
-        self.head = ZeroFluxBGSRv2Head(face_dim, num_classes, edge_dim=edge_dim)
+        self.head = ZeroFluxBGSRHead(face_dim, num_classes, edge_dim=edge_dim)
 
     @staticmethod
     def _strided_down(
@@ -304,7 +304,7 @@ class TopoSSMFormer(nn.Module):
         u1 = self.dec1(self._inv_up(self.up2, self.norm_u2, u2, x1))
         u0 = self.dec0(self._inv_up(self.up1, self.norm_u1, u1, x0))
 
-        # Z-Rotation-Invariant-Cue Unpooling + Post Bi-Res + Zero-Flux BGSR-v2 Refinement
+        # Z-Rotation-Invariant-Cue Unpooling + Post Bi-Res + Zero-Flux BGSR Refinement
         vox_out = u0.features
         aux_logits = self.aux_head(vox_out)[inv0]
         h0_dec = self.orient_stem.unpool_to_faces(vox_out, h0, normals, n0_g, inv0)

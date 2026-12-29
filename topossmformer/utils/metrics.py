@@ -1,5 +1,5 @@
 """Evaluation suite: area/face-weighted mIoU, OA, mAcc, mF1, shared-edge bF1,
-full-tile overlapping inference with optional Z-rotation TTA, and Scan-to-HBIM metrics.
+full-tile overlapping inference with optional Z-rotation TTA, and 3D geospatial continuity & surface-area diagnostics.
 """
 
 from __future__ import annotations
@@ -127,7 +127,7 @@ def _count_dual_components(
     return len(roots)
 
 
-def compute_hbim_metrics(
+def compute_geospatial_metrics(
     tiles: List[Dict],
     preds_by_name: Dict[str, np.ndarray],
     num_classes: int,
@@ -135,10 +135,10 @@ def compute_hbim_metrics(
     foreground_start: int = 1,
     rings: Tuple[int, ...] = (1, 2, 3),
 ) -> Dict:
-    """Compute downstream Scan-to-HBIM metrics:
+    """Compute downstream 3D geospatial continuity and surface-area diagnostics:
     - Multi-ring face-boundary F1 (1/2/3-ring dual-graph dilation bands)
-    - Topological fragmentation ratio (Frag_fg = predicted FG components / GT FG components, ideal = 1.0x)
-    - Surface-area quantity takeoff per component, total foreground bias, and foreground MAPE (%).
+    - Foreground topological fragmentation ratio (Frag_fg = predicted FG components / GT FG components, ideal = 1.0x)
+    - Per-class 3D surface area inventory, total foreground area bias, and foreground area MAPE (%).
     """
     gt_area = np.zeros(num_classes, dtype=np.float64)
     pr_area = np.zeros(num_classes, dtype=np.float64)
@@ -233,6 +233,10 @@ def compute_hbim_metrics(
         "fg_area_mape_pct": round(float(np.mean(fg_abs_pct)), 2) if fg_abs_pct else None,
         "per_component_area": rel_errs,
     }
+
+
+# Backwards-compatible alias
+compute_hbim_metrics = compute_geospatial_metrics
 
 
 def _rotate_crop_z(crop: Dict[str, torch.Tensor], angle_rad: float) -> Dict[str, torch.Tensor]:

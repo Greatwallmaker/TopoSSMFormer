@@ -1,4 +1,4 @@
-"""Perona-Malik-Inspired Zero-Flux Boundary-Gated Shared-Edge Refinement (BGSR-v2).
+"""Perona-Malik-Inspired Zero-Flux Boundary-Gated Shared-Edge Refinement (BGSR).
 
 Predicts semantic boundary probability p_ij on each directed shared mesh edge and performs
 two-step feature diffusion plus bounded logit smoothing with the Neumann self-loop
@@ -15,8 +15,8 @@ import torch.nn as nn
 from .common import scatter_add
 
 
-class ZeroFluxBGSRv2Head(nn.Module):
-    """Neumann self-loop boundary-gated shared-edge refinement head."""
+class ZeroFluxBGSRHead(nn.Module):
+    """Neumann self-loop boundary-gated shared-edge refinement head (BGSR)."""
 
     def __init__(self, dim: int, num_classes: int, edge_dim: int = 7):
         super().__init__()
@@ -72,3 +72,7 @@ class ZeroFluxBGSRv2Head(nn.Module):
         )
         logits = logits + self.logit_alpha.clamp(0.0, 0.35) * l_flux
         return logits, edge_logits
+
+
+# Backwards-compatible alias for earlier scripts
+ZeroFluxBGSRv2Head = ZeroFluxBGSRHead

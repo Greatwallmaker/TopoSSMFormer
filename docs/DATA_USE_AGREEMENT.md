@@ -2,8 +2,7 @@
 # MingWall3D Data Use Agreement (Bilingual)
 
 > **适用数据集 / Covered Dataset：** `MingWall3D`（v1.0，中国河北省涞源县明长城四处历史廊道，共 33 块三维摄影测量纹理网格瓦片、758 万三角面片、配套最高 8K UV 纹理图集及预计算 `.npz` 多表示特征缓存）
-> **受控分发门户 / Gated Hosting：** <https://huggingface.co/datasets/TanWeiJie123/MingWall3D>（Manual Approval / 人工审批）
-> **审批开放时间 / Approval Policy：** 本数据集将在对应论文正式发表后开放审批获取；论文发表前提交的所有访问申请均不予审批通过。/ Access requests will be reviewed and approved only after formal publication of the associated paper; requests submitted prior to publication will not be approved.
+> **数据分发门户 / Dataset Hosting：** <https://huggingface.co/datasets/TanWeiJie123/MingWall3D>
 > **永久 DOI / Permanent DOI：** <https://doi.org/10.57967/hf/12486>
 > **数据许可 / License：** `CC BY-NC-SA 4.0`（附加本协议之非商业学术研究、禁止二次分发与文化遗产保护条款 / Subject to the non-commercial, non-redistribution, and heritage-protection terms below）
 
@@ -16,10 +15,10 @@ By downloading, accessing, or using the **MingWall3D** benchmark dataset (the "D
 ### 第一条 许可使用范围（仅限非商业学术研究与文化遗产保护）
 ### Article 1. Permitted Use (Non-Commercial Academic Research & Heritage Conservation Only)
 
-1. 本数据集仅授予使用方**非排他性、不可转让、不可再许可**的使用权，**严格限定于非商业性质的科学研究、三维分割算法评测、教学演示及无损文化遗产数字化保护（Scan-to-HBIM）研究**。
+1. 本数据集仅授予使用方**非排他性、不可转让、不可再许可**的使用权，**严格限定于非商业性质的科学研究、三维分割算法评测、教学演示及无损文化遗产数字化测绘与保护研究**。
 2. 未经数据集发布方书面授权，**严禁**将本数据集（包括三维 `.ply` 网格、UV 纹理图像、语义标注、预计算 `.npz` 特征缓存，以及直接基于本数据集训练的模型权重或衍生数据产品）用于任何商业产品开发、商业服务、付费 API、商业数据库构建或其他营利性活动。
 
-1. The Dataset curators grant the User a **non-exclusive, non-transferable, non-sublicensable** license to use the Dataset **solely for non-commercial academic research, 3D segmentation benchmarking, educational instruction, and non-destructive cultural heritage conservation (Scan-to-HBIM) studies**.
+1. The Dataset curators grant the User a **non-exclusive, non-transferable, non-sublicensable** license to use the Dataset **solely for non-commercial academic research, 3D segmentation benchmarking, educational instruction, and non-destructive cultural heritage mapping and conservation studies**.
 2. Without prior written permission from the Dataset curators, **any commercial use**—including commercial product development, paid services, commercial APIs, proprietary databases, or for-profit deployment of the Dataset or its direct derivatives—is **strictly prohibited**.
 
 ---

@@ -1,6 +1,6 @@
 """Modular PyTorch implementation of TopoSSMFormer."""
 
-from .bgsr import ZeroFluxBGSRv2Head
+from .bgsr import ZeroFluxBGSRHead, ZeroFluxBGSRv2Head
 from .bires import DualEdgeResBlock, FullResDualWindowBlock, SerializedWindowFlashAttn
 from .bissd_geoattn import DihedralGatedBiSSD, GlobalSceneGeoAttn, VolumetricGeoSSMBlock
 from .bttc import BTTCEncoder, BTTCLayer
@@ -20,5 +20,6 @@ __all__ = [
     "DihedralGatedBiSSD",
     "VolumetricGeoSSMBlock",
     "GlobalSceneGeoAttn",
+    "ZeroFluxBGSRHead",
     "ZeroFluxBGSRv2Head",
 ]

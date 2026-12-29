@@ -2,7 +2,7 @@
 """Evaluate a trained TopoSSMFormer checkpoint on MingWall3D, SUM, or seMet.
 
 Reports area-weighted & face-weighted mIoU/OA/mAcc/mF1, per-class IoU, shared-edge bF1,
-optional Z-rotation TTA, and downstream Scan-to-HBIM topological fragmentation & area MAPE.
+optional Z-rotation TTA, and 3D geospatial continuity & surface-area diagnostics.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ if str(ROOT) not in sys.path:
 from topossmformer.datasets import DATASET_META, UnifiedRichMeshDataset
 from topossmformer.models import TopoSSMFormer
 from topossmformer.utils import (
-    compute_hbim_metrics,
+    compute_geospatial_metrics,
     evaluate_predictions,
     load_yaml_config,
     predict_tile_full,
@@ -39,7 +39,13 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--overlap", type=float, default=None, help="Crop overlap ratio (default from config).")
     ap.add_argument("--tta-rots", type=int, default=None, help="Z-axis rotation TTA passes (default from config, 1).")
     ap.add_argument("--voxel-size", type=float, default=None, help="Override model.voxel_size.")
-    ap.add_argument("--hbim", action="store_true", help="Compute Scan-to-HBIM 1/2/3-ring bF1, Frag_fg, and area MAPE.")
+    ap.add_argument(
+        "--geospatial",
+        "--hbim",
+        dest="geospatial",
+        action="store_true",
+        help="Compute 3D continuity & surface-area diagnostics (1/2/3-ring bF1, Frag_fg, area bias & MAPE).",
+    )
     ap.add_argument("--save-json", type=str, default=None, help="Optional output JSON report path.")
     ap.add_argument("--save-preds-dir", type=str, default=None, help="Optional dir for per-tile .npy preds.")
     return ap.parse_args()
@@ -122,20 +128,20 @@ def main() -> None:
     )
 
     report = {"dataset": dataset_name, "split": args.split, "tta_rots": tta_rots, "metrics": metrics}
-    if args.hbim:
-        hbim = compute_hbim_metrics(
+    if args.geospatial:
+        geo_diag = compute_geospatial_metrics(
             tiles=ds.tiles,
             preds_by_name=preds_by_name,
             num_classes=ds.num_classes,
             class_names=meta["class_names"],
             foreground_start=int(ev_cfg.get("foreground_start", 1)),
         )
-        report["hbim"] = hbim
-        rb = hbim["ring_bf1"]
+        report["geospatial"] = geo_diag
+        rb = geo_diag["ring_bf1"]
         print(
-            f"  HBIM Boundary : 1/2/3-ring bF1={rb['ring1_bF1']:.2f}% / {rb['ring2_bF1']:.2f}% / {rb['ring3_bF1']:.2f}%\n"
-            f"  HBIM Topology : Frag_fg={hbim['frag_fg']:.2f}x | "
-            f"FG Total Bias={hbim['fg_total_rel_err_pct']}% | FG Area MAPE={hbim['fg_area_mape_pct']}%"
+            f"  Ring Boundary : 1/2/3-ring bF1={rb['ring1_bF1']:.2f}% / {rb['ring2_bF1']:.2f}% / {rb['ring3_bF1']:.2f}%\n"
+            f"  3D Continuity : Frag_fg={geo_diag['frag_fg']:.2f}x | "
+            f"FG Total Bias={geo_diag['fg_total_rel_err_pct']}% | FG Area MAPE={geo_diag['fg_area_mape_pct']}%"
         )
 
     if args.save_preds_dir:
